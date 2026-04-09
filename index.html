@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<div class="container">
+
+<div id="map"></div>
+
+<div class="list">
+{% for ad in ads %}
+<div class="card">
+<img src="/static/uploads/{{ ad.image }}">
+<h3>{{ ad.title }}</h3>
+<p>{{ ad.description }}</p>
+<b>{{ ad.price }}</b>
+</div>
+{% endfor %}
+</div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+var map = L.map('map').setView([43.23,76.88],12);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+var ads = {{ ads|tojson }};
+ads.forEach(ad=>{
+L.marker([ad.lat, ad.lon]).addTo(map).bindPopup(ad.title);
+});
+</script>
+
+{% endblock %}
