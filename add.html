@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>Добавить объявление</h2>
+
+<form method="POST" enctype="multipart/form-data">
+<input name="title" placeholder="Название"><br>
+<input name="price" placeholder="Цена"><br>
+<textarea name="description"></textarea><br>
+<input type="file" name="image"><br>
+
+<input id="lat" name="lat" placeholder="lat"><br>
+<input id="lon" name="lon" placeholder="lon"><br>
+
+<button>Добавить</button>
+</form>
+
+<div id="map" style="height:400px;"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+var map = L.map('map').setView([43.23,76.88],12);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+map.on('click', function(e){
+document.getElementById('lat').value=e.latlng.lat;
+document.getElementById('lon').value=e.latlng.lng;
+});
+</script>
+
+{% endblock %}
