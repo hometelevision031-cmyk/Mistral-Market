@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mistral Market</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+
+<header>
+<h2>🔥 Mistral Market</h2>
+
+<div>
+<a href="/">Главная</a>
+<a href="/add">Добавить</a>
+<a href="/profile">Профиль</a>
+<a href="/login">Логин</a>
+<a href="/register">Регистрация</a>
+</div>
+
+</header>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>
